@@ -2,7 +2,44 @@
 
 This is a small app for exploring New York City taxi trips by asking questions in plain English. It shows the SQL behind each answer, so you can see exactly how the data was queried.
 
-The interface is built with React. A FastAPI service passes each question to a LangGraph agent, which uses Groq to write a DuckDB query. The agent checks that the query is a `SELECT` before running it against the trip data.
+The interface is built with React. A FastAPI service passes each question to a LangGraph agent, which uses Groq to write a DuckDB query. The agent checks that the query is a `SELECT` before running it against the trip data. Docker Compose can run the frontend and backend together.
+
+## Run with Docker
+
+You will need Docker Desktop with Docker Compose, a Groq API key, and the generated `lakehouse.duckdb` database. The database is not included in Git. If it does not exist yet, prepare it locally:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python build_lakehouse.py
+```
+
+Create a `.env` file in the project folder with your API key:
+
+```text
+GROQ_API_KEY=your_groq_api_key
+```
+
+Keep `.env` private; it is excluded from Git and the Docker build context. Start both containers from the project folder:
+
+```powershell
+docker compose up --build -d
+```
+
+Open the app at `http://localhost:5173`. The API is available at `http://localhost:8000`. To follow container logs:
+
+```powershell
+docker compose logs -f
+```
+
+Stop the containers and remove the Compose network with:
+
+```powershell
+docker compose down
+```
+
+The database stays in the project folder when the containers stop. After changing application code or Docker configuration, run `docker compose up --build -d` again to rebuild and start the services.
 
 ## Getting started
 
