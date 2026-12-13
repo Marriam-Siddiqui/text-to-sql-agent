@@ -15,13 +15,13 @@ python -m pip install -r requirements.txt
 python build_lakehouse.py
 ```
 
-Create a `.env` file in the project folder with your API key:
+Create a local `.env` file from the example:
 
-```text
-GROQ_API_KEY=your_groq_api_key
+```powershell
+Copy-Item .env.example .env
 ```
 
-Keep `.env` private; it is excluded from Git and the Docker build context. Start both containers from the project folder:
+Set `GROQ_API_KEY` in `.env`. Keep this file private; it is excluded from Git and the Docker build context. Start both containers from the project folder:
 
 ```powershell
 docker compose up --build -d
@@ -53,11 +53,13 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file in the project folder and add your key:
+Create a local `.env` file from the example:
 
-```text
-GROQ_API_KEY=your_groq_api_key
+```powershell
+Copy-Item .env.example .env
 ```
+
+Set `GROQ_API_KEY` in `.env`; keep this file private.
 
 Prepare the taxi data and start the backend:
 
